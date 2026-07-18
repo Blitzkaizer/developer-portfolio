@@ -304,20 +304,6 @@ export default function App() {
       }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{
-              background: 'linear-gradient(135deg, var(--gold) 0%, #fff 100%)',
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              fontWeight: 800,
-              color: '#000',
-              fontSize: '1.1rem'
-            }}>
-              N
-            </div>
             <span style={{ fontStyle: 'normal', fontWeight: 700, fontSize: '1.25rem', letterSpacing: '-0.03em' }}>
               NAVIN<span className="text-gold">.</span>
             </span>
