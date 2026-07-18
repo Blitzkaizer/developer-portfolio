@@ -1,0 +1,107 @@
+[
+  {
+    "id": "auto-news-video",
+    "title": "Autonomous News Video Generator & Publisher",
+    "tagline": "Headless daily news aggregator, video compiler, and YouTube publisher.",
+    "description": "A fully automated pipeline that fetches daily news from regional RSS feeds, downloads relevant open-license Wikipedia images, synthesizes voiceovers, draws structured news cards, compiles MP4 videos, and publishes them with dynamic chapters to YouTube.",
+    "stack": ["Python", "MoviePy", "Edge-TTS", "Pillow", "Feedparser", "Google API Client", "PowerShell", "OAuth 2.0"],
+    "features": [
+      "Dynamic News Collector: Aggregates stories from RSS feeds, extracts headlines/sources, and cleans HTML tags.",
+      "MediaWiki Media Retriever: Extracts key proper nouns from headlines and queries the Wikipedia API to retrieve relevant CC-licensed original photos.",
+      "Asynchronous TTS Subtitle Synthesizer: Leverages edge-tts to stream audio voiceovers, tracking word-boundary timings to build accurate SRT files.",
+      "Pillow Frame Graphic Renderer: Automatically wraps text, draws category badge capsules, story bullet points, and dynamic progress bar overlays.",
+      "Resumable YouTube Publisher: Integrates OAuth2 clients, checks for duplicates, and posts videos with descriptions listing chapter timestamps.",
+      "Headless Scheduler: Registers administrative task triggers in Windows Task Scheduler using pythonw.exe to run completely silently."
+    ],
+    "flowchart": "graph TD\\n    A[Google News RSS Feeds] -->|feedparser| B[News Collector]\\n    B -->|Headline Keywords| C[Wikipedia Image Downloader]\\n    B -->|Headline & Summary Scripts| D[TTS Synthesizer (edge-tts / ElevenLabs)]\\n    D -->|Audio + SRT Subtitles| E[Video Compiler (MoviePy + Pillow)]\\n    C -->|Slide Backgrounds| E\\n    E -->|Overlay Highlight Cards & Subtitles| F[Final Video Render (assets/output.mp4)]\\n    F -->|Resumable Chunked Upload| G[YouTube Data API v3]",
+    "code_snippet": {
+      "description": "Asynchronous voice synthesis and word boundary tracking to generate SRT subtitles",
+      "language": "python",
+      "code": "communicate = edge_tts.Communicate(\\n    text=script, \\n    voice=self.voice,\\n    rate=self.rate,\\n    pitch=self.pitch\\n)\\nsubmaker = edge_tts.SubMaker()\\n\\nwith open(audio_path, \"wb\") as fp:\\n    async for chunk in communicate.stream():\\n        if chunk[\"type\"] == \"audio\":\\n            fp.write(chunk[\"data\"])\\n        elif chunk[\"type\"] == \"WordBoundary\":\\n            submaker.feed(chunk)\\n\\nwith open(srt_path, \"w\", encoding=\"utf-8\") as fp:\\n    fp.write(submaker.get_srt())"
+    }
+  },
+  {
+    "id": "discord-chat-automation",
+    "title": "AI Discord Comedy Skit Simulator",
+    "tagline": "Dynamic AI comedy scriptwriter, 30fps UI renderer, and YouTube Shorts publisher.",
+    "description": "An automation system utilizing Google Gemini API to write comedy scripts, rendering the dialogue frame-by-frame as a simulated Discord UI with keyboard sounds, snap-zooms, and reaction memes, and uploading both landscape and portrait Shorts to YouTube.",
+    "stack": ["Python", "Google Generative AI SDK", "Pillow", "MoviePy", "Google API Client", "PowerShell", "VBScript"],
+    "features": [
+      "Gemini Comedy Writer: Prompts gemini-2.5-flash with character personas, tracks history to prevent repetition, and hooks viewers within 3 seconds.",
+      "Discord UI Simulator: Programmatically renders the dark-theme Discord interface at 30 FPS, wrapping messages, highlighting mentions, and caching circular avatars.",
+      "Sine-Wave Typing Dots: Animates the typing indicator's rising/falling dots by modifying Y-offsets using sine functions based on frame index.",
+      "Comedic Snap-Zoom & Coordinator Shake: Automatically scales the viewport to 1.15x magnification and shakes coordinates for 10 frames on vine_boom, metal_pipe, or error_buzz triggers.",
+      "Spliced Meme Integrations: Adjusts timeline offset variables and splices full MP4 reaction clips from asset repositories into the frame sequences.",
+      "Multi-Aspect Ratio Compilation: Outputs 1920x1080 landscape episodes and 1080x1920 portrait Shorts, generating click-through graphic thumbnails."
+    ],
+    "flowchart": "graph TD\\n    A[Dialogue Prompt Topic] -->|Gemini API| B[Dialogue Script Generator]\\n    B -->|Dialogue Transcript JSON| C[Discord UI Renderer (Pillow)]\\n    C -->|Frame Sequences & SFX Timings| D[Compositor & Editor (MoviePy)]\\n    E[Assets: SFX & Reaction Clips] --> D\\n    D -->|Spliced Memes & Mixed Audios| F[Output Video: Landscape & Shorts]\\n    F -->|OAuth2 client_secret.json| G[YouTube Uploader]",
+    "code_snippet": {
+      "description": "Pillow-rendered Discord typing animation utilizing sine wave offsets",
+      "language": "python",
+      "code": "if is_typing and typist_name:\\n    typing_text = f\"{typist_name} is typing\"\\n    draw.text((input_x1 + 10, typing_y), typing_text, fill=self.text_gray, font=typing_font)\\n    \\n    text_w = typing_font.getbbox(typing_text)[2] - typing_font.getbbox(typing_text)[0]\\n    dot_base_x = input_x1 + 10 + text_w + 12\\n    dot_base_y = typing_y + (typing_font.getbbox(typing_text)[3] - typing_font.getbbox(typing_text)[1]) // 2 + 6\\n    \\n    for dot_idx in range(3):\\n        delay = dot_idx * 0.4\\n        offset_y = math.sin(frame_idx * 0.25 - delay) * 5\\n        dot_x = dot_base_x + dot_idx * 12\\n        draw.ellipse((dot_x - 3, dot_base_y + offset_y - 3, dot_x + 3, dot_base_y + offset_y + 3), fill=self.text_gray)"
+    }
+  },
+  {
+    "id": "thangam-stores",
+    "title": "Thangam Quick-Commerce Platform",
+    "tagline": "Hyper-local quick-commerce app with PostGIS proximity check, RAG chatbot, and Twilio queue.",
+    "description": "A Chennai-based local e-commerce platform offering 10-15 minute deliveries. Integrates PostGIS spatial proximity bounds, passwordless session hydration, a RAG shopping helper, and transactional WhatsApp updates.",
+    "stack": ["React", "Vite", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "PostGIS", "Twilio API", "Gemini API"],
+    "features": [
+      "Hyper-local Spatial Polygons: Uses PostgreSQL with PostGIS geography objects to verify dark store service ranges in sub-millisecond runtimes.",
+      "GiST Spatial Indexing: Implements a Generalized Search Tree index on geography coordinates to prevent costly full-table Haversine scans.",
+      "Passwordless JWT Hydration: Performs OTP mobile authentication and hydrates user profile datasets locally on startup in under 100ms.",
+      "South Indian RAG Chatbot: Vectorizes products, queries database via cosine similarity, and maps parameters to gemini-3.5-flash with a Tamil accent.",
+      "Asynchronous WhatsApp Queue: Queues Twilio notifications out-of-band to prevent checkout network blocking, delivering deep links.",
+      "Smart Billing Suggestions: Computes recurring essentials by evaluating overlap items across consecutive monthly cycles (Dependency Injection)."
+    ],
+    "flowchart": "graph TD\\n    A[Mobile Client GPS] -->|Reverse Geocoding| B[Express.js Address Service]\\n    B -->|ST_DWithin proximity check| C[PostgreSQL + PostGIS + GiST Index]\\n    D[Uncle AI Chat Query] -->|Embedding Model| E[pgvector Proximity Search]\\n    E -->|Top-K Context Injection| F[Gemini 3.5 LLM Shopping Assistant]\\n    G[Order Checkout Completed] -->|Asynchronous Event| H[WhatsApp Event Queue]\\n    H -->|Out-of-band Worker| I[Twilio WhatsApp API]\\n    I -->|Deep Link Notifications| J[User WhatsApp App]",
+    "code_snippet": {
+      "description": "PostGIS table schema with geographical point type and GiST spatial indexing",
+      "language": "sql",
+      "code": "CREATE EXTENSION IF NOT EXISTS postgis;\\n\\nCREATE TABLE user_addresses (\\n    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\\n    user_id VARCHAR(50) NOT NULL,\\n    address_type VARCHAR(20) DEFAULT 'Home',\\n    coordinates GEOGRAPHY(Point, 4326) NOT NULL, -- Longitude, Latitude\\n    latitude NUMERIC(10, 8) NOT NULL,\\n    longitude NUMERIC(11, 8) NOT NULL,\\n    raw_address_text TEXT NOT NULL,\\n    landmark VARCHAR(150),\\n    city VARCHAR(100) NOT NULL,\\n    state VARCHAR(100) NOT NULL,\\n    pincode VARCHAR(10) NOT NULL\\n);\\n\\nCREATE INDEX idx_user_addresses_coords ON user_addresses USING GIST(coordinates);"
+    }
+  },
+  {
+    "id": "gyden-job-2.0",
+    "title": "Gyden Corporate Web Portal",
+    "tagline": "Bilingual Next.js 14 corporate portal with interactive leadership modals.",
+    "description": "A high-conversion corporate web portal built for Gyden Real Estate Group, serving English and Chinese markets, featuring an interactive team card grid, verified checkmarks, and automated headless CMS webhooks.",
+    "stack": ["Next.js 14", "React 18", "Tailwind CSS", "Lucide React", "JavaScript", "HTML5/CSS3"],
+    "features": [
+      "Bilingual Dynamic Routing: Configures Next.js folder routes using `[lng]` parameters to dynamically handle English and Mandarin translation bundles.",
+      "Bespoke Leadership Layouts: Custom cards for Founders, Management, and Core Agents adapt dynamically based on profile properties.",
+      "Social Click Isolation: Implements event stop-propagation on card child anchors, preventing phone/email clicks from launching parent modals.",
+      "Interactive Detail Modals: Integrates overlay states, mapping bio histories, areas of expertise tags, and verified checkmarks.",
+      "Official verification badges: Adds checked BadgeCheck badges beside registered agents to prevent phantom listing scams.",
+      "Headless CMS Webhooks: Hooks Sanity/Strapi schema modifications to Vercel build targets, deploying updates on publish."
+    ],
+    "flowchart": "graph TD\\n    A[Visitor Request] -->|app/page.js Redirect| B[Bilingual Router /app/[lng]]\\n    B -->|en / zh Context| C[Navbar & Language Switcher]\\n    C -->|Interactive Cards| D[Team Page / Leadership Desk]\\n    D -->|Click Card| E[TeamModal Profile Overlay]\\n    D -->|Click Social Link| F[e.stopPropagation - Direct Action]\\n    G[Headless CMS Updates] -->|Vercel Webhooks| H[Automated Site Rebuild]",
+    "code_snippet": {
+      "description": "React event propagation stop handling and layout on dynamic team card",
+      "language": "javascript",
+      "code": "export default function TeamCard({ member, variant = \"core\", lng, onClick }) {\\n  const { name, position, bio, expertise, contact, image } = member;\\n  return (\\n    <div onClick={onClick} className=\"relative rounded-xl border border-border bg-surface p-5 cursor-pointer hover:shadow-lg\">\\n      <h3 className=\"text-lg font-bold flex items-center gap-1.5\">\\n        {name[lng]}\\n        <BadgeCheck className=\"h-5 w-5 text-blue-500\" />\\n      </h3>\\n      <p className=\"text-xs text-accent\">{position[lng]}</p>\\n      {/* Social anchors utilize stopPropagation to isolate parent card click event */}\\n      <div className=\"flex items-center gap-2 border-t pt-3.5 mt-4\">\\n        {contact.phone && (\\n          <a href={`tel:${contact.phone}`} onClick={(e) => e.stopPropagation()} className=\"p-1.5 hover:text-accent\">\\n            <Phone className=\"h-3.5 w-3.5\" />\\n          </a>\\n        )}\\n        {contact.email && (\\n          <a href={`mailto:${contact.email}`} onClick={(e) => e.stopPropagation()} className=\"p-1.5 hover:text-accent\">\\n            <Mail className=\"h-3.5 w-3.5\" />\\n          </a>\\n        )}\\n      </div>\\n    </div>\\n  );\\n}"
+    }
+  },
+  {
+    "id": "gyden-real-estate-group",
+    "title": "Gyden Investment Advisory Hub",
+    "tagline": "Interactive property investment platform featuring local RAG query search and a fail-safe AI consultant.",
+    "description": "A high-performance full-stack investment portal. Parses raw datasets to profile local property statistics, implements client-side keyword and yield calculators, and deploys a fail-safe AI chatbot that falls back dynamically.",
+    "stack": ["Vite", "React", "TypeScript", "Express.js", "Google GenAI SDK", "Tailwind CSS", "Lucide React", "Node.js"],
+    "features": [
+      "Server-Side Portfolio Profiling: Computes aggregate statistics (pricing scales, yield averages) on boot to inject into AI instructions.",
+      "Client-Side Hybrid RAG: Filters listings locally using regex matching (yields, locations, budgets) before calling the Gemini API.",
+      "Snappy Regex Limit Matcher: Matches digit qualifiers in chat strings to adjust result slices dynamically, overriding defaults.",
+      "Fail-Safe Query Fallback: Intercepts API rate limits or credential exceptions, generating rules-based advisory responses.",
+      "Embedded Card Portal Porting: Renders responsive PropertyCard widgets inside chat messages, linking buttons to site modals.",
+      "DOM & Web API Optimizations: Overrides reload scrolling with History APIs, triggers observers for fades, and targets element scrollTo actions."
+    ],
+    "flowchart": "graph TD\\n    A[Server Boot] -->|Parse data/properties_data.json| B[Compile Portfolio Statistics]\\n    C[User Chat Query] -->|Local Regex Parser| D[Client-Side Filter & Sort]\\n    D -->|Matched Properties Context| E[API Request /api/chat]\\n    B -->|System Instructions Injection| F[Google GenAI SDK (Gemini 2.5)]\\n    E --> F\\n    F -->|Advisory Response| G[Chat UI Pane]\\n    F -->|Rate Limited / Error| H[Local Rule-Based Fallback Engine]\\n    H -->|Fallback Response| G\\n    G -->|Render PropertyCard| I[Interactive Detail Modal]",
+    "code_snippet": {
+      "description": "Express server boot sequence reading and compiling real-time portfolio metrics for LLM instructions",
+      "language": "typescript",
+      "code": "let properties: any[] = [];\\ntry {\\n  const jsonPath = path.join(process.cwd(), \"src/data/properties_data.json\");\\n  if (fs.existsSync(jsonPath)) {\\n    properties = JSON.parse(fs.readFileSync(jsonPath, \"utf-8\"));\\n  }\\n} catch (e) {\\n  console.error(\"Failed to load properties JSON:\", e);\\n}\\n\\nlet propertyStatsSummary = \"\";\\nif (properties.length > 0) {\\n  const totalCount = properties.length;\\n  let totalPrice = 0;\\n  let yieldsCount = 0;\\n  let totalYield = 0;\\n\\n  properties.forEach((p: any) => {\\n    if (p.rawPrice) totalPrice += p.rawPrice;\\n    if (p.yield && p.yield !== \"TBC\") {\\n      const yVal = parseFloat(p.yield);\\n      if (!isNaN(yVal)) { yieldsCount++; totalYield += yVal; }\\n    }\\n  });\\n  const avgPrice = Math.round(totalPrice / properties.length);\\n  const avgYield = (totalYield / yieldsCount).toFixed(2);\\n\\n  propertyStatsSummary = `\\nPROPERTY PORTFOLIO METRICS:\\n- Total Properties Registered: ${totalCount}\\n- Pricing Scale: RM to (Average Value: RM ${avgPrice.toLocaleString()})\\n- Portfolio Average Yield: ${avgYield}%\\n`;\\n}"
+    }
+  }
+]

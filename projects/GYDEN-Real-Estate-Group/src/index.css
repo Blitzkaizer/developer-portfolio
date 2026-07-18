@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-card: #F1F1F1;
+  --bg-elevated: #E5E5E5;
+  --gold: #A98A4E;
+  --gold-light: #C9A96E;
+  --gold-dim: rgba(169, 138, 78, 0.1);
+  --gold-border: rgba(169, 138, 78, 0.2);
+  --text: #1C1A17;
+  --text-muted: #554D41;
+  --text-dim: #776F62;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-gold: rgba(169, 138, 78, 0.15);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+section {
+  scroll-margin-top: 95px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; }
+
+img { display: block; max-width: 100%; }
+
+button { font-family: var(--font-sans); cursor: pointer; border: none; }
+
+input, select, textarea { font-family: var(--font-sans); }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 1.25rem; }
+}
+
+/* Gold divider line */
+.gold-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  display: block;
+}
+
+/* Section label */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}

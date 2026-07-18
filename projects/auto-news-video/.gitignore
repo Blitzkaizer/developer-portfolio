@@ -1,0 +1,18 @@
+# Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Sensitive Secrets (DO NOT COMMIT!)
+client_secret.json
+youtube_credentials.json
+# config.json # Uncomment if you put sensitive API keys in config.json
+
+# Local Logs
+daily_run.log
+*.log
+
+# Generated Videos & Audios
+assets/output.mp4
+assets/temp/

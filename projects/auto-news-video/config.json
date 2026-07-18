@@ -1,0 +1,41 @@
+{
+  "categories": {
+    "General": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+    "Sports": "https://news.google.com/news/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
+    "Cinema": "https://news.google.com/news/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
+    "Science": "https://news.google.com/news/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en"
+  },
+  "narration": {
+    "provider": "edge-tts",
+    "voice": "en-US-BrianNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "elevenlabs_api_key": "",
+    "elevenlabs_voice_id": "21m00Tcm4TlvDq8ikWAM"
+  },
+  "video": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12,
+    "max_stories_per_category": 10,
+    "story_duration_seconds": 15,
+    "background_color": [
+      15,
+      23,
+      42
+    ],
+    "accent_color": [
+      14,
+      165,
+      233
+    ]
+  },
+  "youtube": {
+    "client_secrets_file": "client_secret.json",
+    "credentials_file": "youtube_credentials.json",
+    "privacy_status": "public",
+    "self_declared_made_for_kids": false
+  }
+}

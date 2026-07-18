@@ -1,0 +1,1 @@
+Daily automated news upload is disabled. Delete this file to re-enable the pipeline.
