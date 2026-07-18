@@ -312,7 +312,7 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
             <a href="#web-apps" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.3s' }} className="nav-link">Web Applications</a>
             <a href="#automation" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500, transition: 'color 0.3s' }} className="nav-link">Automation &amp; Tooling</a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem' }}>
+            <a href="https://github.com/Blitzkaizer/developer-portfolio" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem' }}>
               <Github size={16} /> Monorepo
             </a>
           </div>
@@ -643,10 +643,10 @@ export default function App() {
           </div>
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <a href="mailto:engineer@example.com" className="btn btn-gold">
+            <a href="mailto:blitzkaizer96@gmail.com" className="btn btn-gold">
               <MessageSquare size={16} /> Send Direct Email
             </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <a href="https://github.com/Blitzkaizer/developer-portfolio" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <FolderGit2 size={16} /> Explore GitHub Monorepo
             </a>
           </div>
@@ -654,7 +654,7 @@ export default function App() {
           <line x1="0" y1="0" x2="100%" y2="0" stroke="var(--border)" strokeWidth="1" style={{ width: '100%', margin: '2rem 0 1rem 0' }} />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', fontSize: '0.85rem', color: 'var(--text-dim)' }}>
-            <span>© 2026 Developer Portfolio. All Rights Reserved.</span>
+            <span>© 2026 Navin kumar. All Rights Reserved.</span>
             <span>OS: Windows | Stack: React + Vite + TS + Python</span>
           </div>
         </div>
