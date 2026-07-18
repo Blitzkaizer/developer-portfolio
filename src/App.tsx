@@ -316,10 +316,10 @@ export default function App() {
               color: '#000',
               fontSize: '1.1rem'
             }}>
-              G
+              N
             </div>
             <span style={{ fontStyle: 'normal', fontWeight: 700, fontSize: '1.25rem', letterSpacing: '-0.03em' }}>
-              PORTFOLIO<span className="text-gold">.</span>
+              NAVIN<span className="text-gold">.</span>
             </span>
           </div>
 
