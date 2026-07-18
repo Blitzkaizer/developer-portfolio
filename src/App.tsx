@@ -305,7 +305,7 @@ export default function App() {
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <span style={{ fontStyle: 'normal', fontWeight: 700, fontSize: '1.25rem', letterSpacing: '-0.03em' }}>
-              NAVIN<span className="text-gold">.</span>
+              Navin kumar<span className="text-gold">.</span>
             </span>
           </div>
 
