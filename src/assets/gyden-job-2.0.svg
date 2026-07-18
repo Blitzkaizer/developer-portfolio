@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c22"/>
+      <stop offset="100%" stop-color="#131317"/>
+    </linearGradient>
+    <linearGradient id="blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Browser Container -->
+  <rect x="10" y="10" width="780" height="480" rx="16" fill="url(#bg-grad)" stroke="#27272a" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Browser Header/URL Bar -->
+  <g transform="translate(10, 10)">
+    <rect width="780" height="40" rx="16" fill="#18181b"/>
+    <!-- Red, Yellow, Green Window Dots -->
+    <circle cx="25" cy="20" r="6" fill="#ef4444"/>
+    <circle cx="45" cy="20" r="6" fill="#f59e0b"/>
+    <circle cx="65" cy="20" r="6" fill="#10b981"/>
+    
+    <!-- Address Input -->
+    <rect x="180" y="7" width="420" height="26" rx="8" fill="#09090b" stroke="rgba(255,255,255,0.05)"/>
+    <text x="390" y="24" font-family="'JetBrains Mono', monospace" font-size="11" fill="#71717a" text-anchor="middle">https://gyden.group/zh-CN/team</text>
+    
+    <!-- Search / Actions icons placeholders -->
+    <rect x="620" y="11" width="18" height="18" rx="4" fill="rgba(255,255,255,0.05)"/>
+    <rect x="645" y="11" width="18" height="18" rx="4" fill="rgba(255,255,255,0.05)"/>
+  </g>
+
+  <!-- Web Content Header -->
+  <g transform="translate(40, 80)">
+    <!-- Site Navigation -->
+    <text x="0" y="25" font-family="'Outfit', sans-serif" font-weight="800" font-size="20" fill="#fff">GYDEN <tspan fill="#3b82f6">GROUP</tspan></text>
+    
+    <text x="180" y="22" font-family="'Outfit', sans-serif" font-weight="500" font-size="13" fill="#a1a1aa">Core Advisory</text>
+    <text x="290" y="22" font-family="'Outfit', sans-serif" font-weight="500" font-size="13" fill="#3b82f6">Leadership Desk</text>
+    <text x="410" y="22" font-family="'Outfit', sans-serif" font-weight="500" font-size="13" fill="#a1a1aa">Insights</text>
+    
+    <!-- Language Toggle -->
+    <rect x="640" y="5" width="80" height="28" rx="6" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" stroke-width="1"/>
+    <text x="680" y="23" font-family="'Outfit', sans-serif" font-weight="700" font-size="12" fill="#60a5fa" text-anchor="middle">EN | 简体中文</text>
+  </g>
+
+  <!-- Horizontal divider line -->
+  <line x1="40" y1="130" x2="760" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+  <!-- Page Title -->
+  <g transform="translate(40, 165)">
+    <text x="0" y="0" font-family="'Outfit', sans-serif" font-weight="700" font-size="24" fill="#fff">董事会及核心领导层</text>
+    <text x="0" y="20" font-family="'Outfit', sans-serif" font-weight="400" font-size="13" fill="#71717a">Official board members and verified real estate consultants.</text>
+  </g>
+
+  <!-- Team Member Grid Layout -->
+  <g transform="translate(40, 210)">
+    <!-- Team Member 1 (Bilingual / Verified Card) -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="220" height="230" rx="12" fill="url(#card-grad)" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+      <circle cx="110" cy="55" r="32" fill="#2d2d39"/>
+      <text x="110" y="60" font-family="'Outfit', sans-serif" font-size="26" text-anchor="middle">👔</text>
+      
+      <!-- Verified Badge -->
+      <g transform="translate(142, 62)">
+        <circle cx="0" cy="0" r="10" fill="#3b82f6"/>
+        <path d="M-4 -1 L-1 2 L4 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <text x="110" y="115" font-family="'Outfit', sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">董志强 / Keith Tong</text>
+      <text x="110" y="132" font-family="'Outfit', sans-serif" font-weight="500" font-size="12" fill="#3b82f6" text-anchor="middle">联合创始人 &amp; 集团董事</text>
+      <text x="110" y="152" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" text-anchor="middle">Areas: Medini, Puteri Harbour</text>
+      
+      <!-- Event Isolation Button -->
+      <g transform="translate(20, 178)">
+        <rect x="0" y="0" width="180" height="34" rx="6" fill="#18181b" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="90" y="21" font-family="'Outfit', sans-serif" font-size="12" fill="#3b82f6" font-weight="700" text-anchor="middle">📧 Send Direct Inquiry</text>
+        <!-- event.stopPropagation Tooltip -->
+        <rect x="10" y="-30" width="160" height="24" rx="4" fill="#3b82f6" opacity="0.95"/>
+        <text x="90" y="-14" font-family="'JetBrains Mono', monospace" font-size="9" fill="#fff" font-weight="600" text-anchor="middle">e.stopPropagation() isolated</text>
+      </g>
+    </g>
+
+    <!-- Team Member 2 -->
+    <g transform="translate(250, 0)">
+      <rect x="0" y="0" width="220" height="230" rx="12" fill="url(#card-grad)" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+      <circle cx="110" cy="55" r="32" fill="#2d2d39"/>
+      <text x="110" y="60" font-family="'Outfit', sans-serif" font-size="26" text-anchor="middle">💼</text>
+      
+      <!-- Verified Badge -->
+      <g transform="translate(142, 62)">
+        <circle cx="0" cy="0" r="10" fill="#3b82f6"/>
+        <path d="M-4 -1 L-1 2 L4 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <text x="110" y="115" font-family="'Outfit', sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">黄俊杰 / Alvin Wong</text>
+      <text x="110" y="132" font-family="'Outfit', sans-serif" font-weight="500" font-size="12" fill="#3b82f6" text-anchor="middle">高级地产合伙人</text>
+      <text x="110" y="152" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" text-anchor="middle">Areas: Johor Bahru Central, RNF</text>
+      
+      <g transform="translate(20, 178)">
+        <rect x="0" y="0" width="180" height="34" rx="6" fill="#18181b" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="90" y="21" font-family="'Outfit', sans-serif" font-size="12" fill="#3b82f6" font-weight="700" text-anchor="middle">📞 Call Advisor</text>
+      </g>
+    </g>
+
+    <!-- Team Member 3 -->
+    <g transform="translate(500, 0)">
+      <rect x="0" y="0" width="220" height="230" rx="12" fill="url(#card-grad)" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+      <circle cx="110" cy="55" r="32" fill="#2d2d39"/>
+      <text x="110" y="60" font-family="'Outfit', sans-serif" font-size="26" text-anchor="middle">👩‍💼</text>
+      
+      <!-- Verified Badge -->
+      <g transform="translate(142, 62)">
+        <circle cx="0" cy="0" r="10" fill="#3b82f6"/>
+        <path d="M-4 -1 L-1 2 L4 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      
+      <text x="110" y="115" font-family="'Outfit', sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">陈雪莉 / Shirley Tan</text>
+      <text x="110" y="132" font-family="'Outfit', sans-serif" font-weight="500" font-size="12" fill="#3b82f6" text-anchor="middle">核心代理总监</text>
+      <text x="110" y="152" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" text-anchor="middle">Areas: Nusajaya East, Danga Bay</text>
+      
+      <g transform="translate(20, 178)">
+        <rect x="0" y="0" width="180" height="34" rx="6" fill="#18181b" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="90" y="21" font-family="'Outfit', sans-serif" font-size="12" fill="#3b82f6" font-weight="700" text-anchor="middle">📧 Send Direct Inquiry</text>
+      </g>
+    </g>
+  </g>
+</svg>

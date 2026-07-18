@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#14141d"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c24"/>
+      <stop offset="100%" stop-color="#121217"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Dashboard Container -->
+  <rect x="10" y="10" width="780" height="480" rx="16" fill="url(#bg-grad)" stroke="#2d2d37" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Top bar -->
+  <g transform="translate(10, 10)">
+    <rect width="780" height="40" rx="16" fill="#15151a" />
+    <circle cx="25" cy="20" r="6" fill="#ef4444"/>
+    <circle cx="45" cy="20" r="6" fill="#f59e0b"/>
+    <circle cx="65" cy="20" r="6" fill="#10b981"/>
+    
+    <!-- Title -->
+    <text x="390" y="25" font-family="'Outfit', sans-serif" font-weight="700" font-size="14" fill="#a1a1aa" text-anchor="middle">GYDEN ADVISORY HUB 🤖 AI INVESTMENT CALCULATOR</text>
+    
+    <!-- Active API Indicator -->
+    <rect x="655" y="10" width="110" height="20" rx="10" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1"/>
+    <circle cx="667" cy="20" r="4" fill="#10b981"/>
+    <text x="677" y="24" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="500" fill="#10b981">Gemini Active</text>
+  </g>
+
+  <!-- Left Column: Portfolio Statistics -->
+  <g transform="translate(30, 70)">
+    <rect x="0" y="0" width="280" height="400" rx="12" fill="url(#card-grad)" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="'Outfit', sans-serif" font-weight="700" font-size="15" fill="#fff">Investment Benchmarks</text>
+    <line x1="20" y1="45" x2="260" y2="45" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    
+    <!-- Pricing Scale metric -->
+    <text x="20" y="75" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" font-weight="600">AVERAGE PORTFOLIO VALUE</text>
+    <text x="20" y="98" font-family="'Outfit', sans-serif" font-weight="800" font-size="20" fill="#ffd700">RM 748,500</text>
+    <rect x="20" y="108" width="240" height="6" rx="3" fill="#2d2d37"/>
+    <rect x="20" y="108" width="160" height="6" rx="3" fill="url(#accent-grad)"/>
+
+    <!-- Yield Average metric -->
+    <text x="20" y="145" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" font-weight="600">PORTFOLIO AVERAGE YIELD</text>
+    <text x="20" y="168" font-family="'Outfit', sans-serif" font-weight="800" font-size="20" fill="#10b981">5.82%</text>
+    <text x="78" y="166" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a">Target: >5.5%</text>
+    
+    <!-- Local RAG Database Stats -->
+    <text x="20" y="215" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a" font-weight="600">LOCAL DATABASES</text>
+    <g transform="translate(20, 230)">
+      <rect x="0" y="0" width="240" height="145" rx="8" fill="#0c0c10" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+      <text x="15" y="25" font-family="'JetBrains Mono', monospace" font-size="11" fill="#a1a1aa">Loaded listings: 25</text>
+      <text x="15" y="45" font-family="'JetBrains Mono', monospace" font-size="11" fill="#a1a1aa">Vector Embeddings: pgvector</text>
+      <text x="15" y="65" font-family="'JetBrains Mono', monospace" font-size="11" fill="#6366f1">RAG Context Buffer: OK</text>
+      
+      <!-- System prompt preview -->
+      <line x1="15" y1="85" x2="225" y2="85" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <text x="15" y="105" font-family="'JetBrains Mono', monospace" font-size="9" fill="#71717a" font-style="italic">SYSTEM: Inject yield scale &amp;</text>
+      <text x="15" y="120" font-family="'JetBrains Mono', monospace" font-size="9" fill="#71717a" font-style="italic">properties_data.json stats...</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Interactive Chat Interface -->
+  <g transform="translate(330, 70)">
+    <rect x="0" y="0" width="440" height="400" rx="12" fill="#0d0d12" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+    
+    <!-- User Input Message -->
+    <g transform="translate(20, 20)">
+      <rect x="140" y="0" width="260" height="34" rx="8" fill="url(#accent-grad)" />
+      <text x="385" y="21" font-family="'Outfit', sans-serif" font-size="12" fill="#fff" text-anchor="end">Suggest properties with yield &gt; 6%</text>
+      <circle cx="415" cy="17" r="10" fill="rgba(255,255,255,0.2)"/>
+      <text x="415" y="21" font-family="'Outfit', sans-serif" font-size="9" fill="#fff" text-anchor="middle">U</text>
+    </g>
+
+    <!-- AI Advisor Response message -->
+    <g transform="translate(20, 75)">
+      <circle cx="15" cy="17" r="12" fill="url(#accent-grad)"/>
+      <text x="15" y="21" font-family="'Outfit', sans-serif" font-size="11" fill="#fff" text-anchor="middle">AI</text>
+      
+      <!-- Dialogue Bubble -->
+      <rect x="40" y="0" width="360" height="260" rx="12" fill="#181822" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="55" y="25" font-family="'Outfit', sans-serif" font-size="12" fill="#fff" font-weight="600">Based on local vector index &amp; yield calculator:</text>
+      <text x="55" y="45" font-family="'Outfit', sans-serif" font-size="12" fill="#a1a1aa">I found 1 match exceeding 6% in Medini district.</text>
+      
+      <!-- Embedded Property Card Widget Inside Chat! -->
+      <g transform="translate(55, 65)">
+        <rect x="0" y="0" width="310" height="135" rx="8" fill="#0d0d12" stroke="rgba(99, 102, 241, 0.25)" stroke-width="1"/>
+        <text x="15" y="25" font-family="'Outfit', sans-serif" font-weight="700" font-size="14" fill="#fff">Prima Regency Condo</text>
+        <rect x="235" y="12" width="60" height="20" rx="4" fill="rgba(16, 185, 129, 0.12)"/>
+        <text x="265" y="25" font-family="'Outfit', sans-serif" font-weight="700" font-size="10" fill="#10b981" text-anchor="middle">6.10% Yield</text>
+        
+        <text x="15" y="52" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a">Location: Plentong, Johor Bahru</text>
+        <text x="15" y="68" font-family="'Outfit', sans-serif" font-size="12" fill="#ffd700" font-weight="700">Price: RM 380,000</text>
+        
+        <!-- Feature Highlights tags -->
+        <rect x="15" y="90" width="80" height="18" rx="4" fill="#181822"/>
+        <text x="55" y="102" font-family="'Outfit', sans-serif" font-size="9" fill="#a1a1aa" text-anchor="middle">3 Bed, 2 Bath</text>
+        
+        <rect x="105" y="90" width="90" height="18" rx="4" fill="#181822"/>
+        <text x="150" y="102" font-family="'Outfit', sans-serif" font-size="9" fill="#a1a1aa" text-anchor="middle">1,050 sq.ft.</text>
+      </g>
+      
+      <text x="55" y="225" font-family="'Outfit', sans-serif" font-size="11" fill="#71717a">Note: Rate limit fail-safe rules engine is armed.</text>
+      <rect x="55" y="238" width="130" height="10" rx="5" fill="rgba(16,185,129,0.1)"/>
+      <circle cx="62" cy="243" r="3" fill="#10b981"/>
+      <text x="70" y="247" font-family="'JetBrains Mono', monospace" font-size="8" fill="#10b981" font-weight="600">Local Fallback Armed</text>
+    </g>
+
+    <!-- Bottom Input Box -->
+    <g transform="translate(20, 350)">
+      <rect x="0" y="0" width="400" height="34" rx="8" fill="#14141a" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="15" y="21" font-family="'Outfit', sans-serif" font-size="11" fill="#5c5c6e">Ask AI Real Estate Advisor...</text>
+      <circle cx="380" cy="17" r="10" fill="#6366f1"/>
+      <path d="M377 17 L383 17 M380 14 L383 17 L380 20" stroke="#fff" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+</svg>

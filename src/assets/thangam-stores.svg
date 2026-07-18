@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 650" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c"/>
+      <stop offset="100%" stop-color="#14141a"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+    <linearGradient id="glow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(212, 175, 55, 0.25)"/>
+      <stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e24"/>
+      <stop offset="100%" stop-color="#16161b"/>
+    </linearGradient>
+    <radialGradient id="radar-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(212, 175, 55, 0.3)"/>
+      <stop offset="60%" stop-color="rgba(212, 175, 55, 0.05)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    
+    <!-- Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Phone Mockup Container -->
+  <rect x="10" y="10" width="380" height="630" rx="36" fill="url(#bg-grad)" stroke="#222" stroke-width="6"/>
+  <!-- Phone Notch -->
+  <rect x="130" y="10" width="140" height="25" rx="12" fill="#000"/>
+  <!-- Speaker -->
+  <rect x="180" y="16" width="40" height="4" rx="2" fill="#333"/>
+  <!-- Camera Dot -->
+  <circle cx="235" cy="18" r="3" fill="#111"/>
+
+  <!-- Top App Header -->
+  <g transform="translate(30, 50)">
+    <text x="0" y="20" font-family="'Outfit', sans-serif" font-size="14" fill="#a1a1aa" font-weight="500">DELIVERING TO</text>
+    <text x="0" y="38" font-family="'Outfit', sans-serif" font-size="18" fill="#ffd700" font-weight="700">Mylapore, Chennai 📍</text>
+    
+    <rect x="235" y="5" width="105" height="34" rx="17" fill="rgba(212, 175, 55, 0.12)" stroke="rgba(212, 175, 55, 0.3)" stroke-width="1"/>
+    <text x="287" y="26" font-family="'Outfit', sans-serif" font-size="12" fill="#ffd700" font-weight="700" text-anchor="middle">10-15 MINS</text>
+  </g>
+
+  <!-- PostGIS Spatial Radar Graphic -->
+  <g transform="translate(200, 210)">
+    <!-- Proximity Circles -->
+    <circle cx="0" cy="0" r="100" fill="url(#radar-glow)" stroke="rgba(212, 175, 55, 0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="rgba(212, 175, 55, 0.25)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1" stroke-dasharray="2 2"/>
+    
+    <!-- Proximity sweep line -->
+    <line x1="0" y1="0" x2="68" y2="-48" stroke="#ffd700" stroke-width="2" stroke-linecap="round" opacity="0.8" filter="url(#glow)"/>
+    <circle cx="68" cy="-48" r="6" fill="#ffd700" filter="url(#glow)"/>
+    
+    <!-- Center coordinate target -->
+    <circle cx="0" cy="0" r="5" fill="#fff"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#fff" stroke-width="1.5"/>
+    
+    <text x="0" y="115" font-family="'JetBrains Mono', monospace" font-size="11" fill="#888" text-anchor="middle">PostGIS: ST_DWithin(coords, store, 1500)</text>
+  </g>
+
+  <!-- Product Catalog Cards Grid -->
+  <g transform="translate(30, 360)">
+    <text x="0" y="-10" font-family="'Outfit', sans-serif" font-size="16" fill="#f4f4f7" font-weight="700">Mylapore Specials</text>
+    
+    <!-- Card 1 -->
+    <g transform="translate(0, 5)">
+      <rect x="0" y="0" width="160" height="150" rx="16" fill="url(#card-grad)" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+      <rect x="12" y="12" width="136" height="70" rx="8" fill="#131317"/>
+      <!-- Icon/Symbol for Mango/Coffee -->
+      <circle cx="80" cy="47" r="18" fill="rgba(212, 175, 55, 0.15)"/>
+      <text x="80" y="52" font-family="'Outfit', sans-serif" font-size="18" text-anchor="middle">☕</text>
+      
+      <text x="12" y="102" font-family="'Outfit', sans-serif" font-size="13" fill="#fff" font-weight="600">Filter Coffee Pack</text>
+      <text x="12" y="120" font-family="'Outfit', sans-serif" font-size="11" fill="#a1a1aa">Mylapore Traditional</text>
+      <text x="12" y="138" font-family="'Outfit', sans-serif" font-size="13" fill="#ffd700" font-weight="700">₹145</text>
+      <rect x="118" y="114" width="30" height="24" rx="6" fill="#ffd700"/>
+      <text x="133" y="130" font-family="'Outfit', sans-serif" font-size="14" fill="#000" font-weight="800" text-anchor="middle">+</text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(180, 5)">
+      <rect x="0" y="0" width="160" height="150" rx="16" fill="url(#card-grad)" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+      <rect x="12" y="12" width="136" height="70" rx="8" fill="#131317"/>
+      <circle cx="80" cy="47" r="18" fill="rgba(212, 175, 55, 0.15)"/>
+      <text x="80" y="52" font-family="'Outfit', sans-serif" font-size="18" text-anchor="middle">🥭</text>
+      
+      <text x="12" y="102" font-family="'Outfit', sans-serif" font-size="13" fill="#fff" font-weight="600">Alphonso Mangoes</text>
+      <text x="12" y="120" font-family="'Outfit', sans-serif" font-size="11" fill="#a1a1aa">Freshly Picked (1kg)</text>
+      <text x="12" y="138" font-family="'Outfit', sans-serif" font-size="13" fill="#ffd700" font-weight="700">₹320</text>
+      <rect x="118" y="114" width="30" height="24" rx="6" fill="#ffd700"/>
+      <text x="133" y="130" font-family="'Outfit', sans-serif" font-size="14" fill="#000" font-weight="800" text-anchor="middle">+</text>
+    </g>
+  </g>
+
+  <!-- Uncle AI Chat Overlay -->
+  <g transform="translate(30, 540)">
+    <rect x="0" y="0" width="340" height="70" rx="16" fill="rgba(18, 18, 22, 0.95)" stroke="rgba(212, 175, 55, 0.3)" stroke-width="1" filter="url(#glow)"/>
+    <circle cx="35" cy="35" r="18" fill="url(#gold-grad)"/>
+    <text x="35" y="41" font-family="'Outfit', sans-serif" font-size="16" text-anchor="middle">🤖</text>
+    
+    <text x="65" y="28" font-family="'Outfit', sans-serif" font-size="12" fill="#ffd700" font-weight="700">Uncle AI Assistant</text>
+    <text x="65" y="44" font-family="'Outfit', sans-serif" font-size="11" fill="#e4e4e7">"Thambi, try the freshly grounded coffee powder!"</text>
+    
+    <rect x="290" y="20" width="30" height="30" rx="8" fill="rgba(255, 255, 255, 0.05)"/>
+    <path d="M298 35 L304 35 M301 32 L304 35 L301 38" stroke="#a1a1aa" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Home Indicator Bar -->
+  <rect x="135" y="625" width="130" height="5" rx="2.5" fill="#3f3f46"/>
+</svg>
